@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title or "Utilities" }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/tools.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">Batman's Utility Belt</a>
+    <nav>
+      <a href="/tools" class="{{ 'active' if request.url.path.startswith('/tools') else '' }}">Tools</a>
+      <a href="/docs">API</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

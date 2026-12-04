@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Batman's Utility Belt{% endblock %}
+
+{% block content %}
+  <h1>Inventory</h1>
+  <p class="lede">Small, focused utilities. Filter by name or tag.</p>
+
+  <div class="tool-search">
+    <input type="search" id="tool-filter" placeholder="Filter tools…" aria-label="Filter tools">
+  </div>
+
+  <ul class="tool-grid" id="tool-grid">
+    {% for tool in tools %}
+    <li
+      class="tool-card"
+      data-tags="{{ (tool.tags|join(' ')) ~ ' ' ~ (tool.name|lower) ~ ' ' ~ (tool.description|lower) }}"
+    >
+      <a href="{{ tool.url }}">
+        <span class="tool-icon" aria-hidden="true">{{ tool.icon }}</span>
+        <span class="tool-name">{{ tool.name }}</span>
+        <span class="tool-desc">{{ tool.description }}</span>
+        {% if tool.backend_required %}
+        <span class="tool-badge">server</span>
+        {% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p id="tool-empty" class="muted" hidden>No tools match that filter.</p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    const filter = document.getElementById('tool-filter');
+    const grid = document.getElementById('tool-grid');
+    const empty = document.getElementById('tool-empty');
+    if (!filter || !grid) return;
+
+    filter.addEventListener('input', function () {
+      const q = filter.value.trim().toLowerCase();
+      let visible = 0;
+      for (const card of grid.children) {
+        const hit = !q || card.dataset.tags.includes(q);
+        card.hidden = !hit;
+        if (hit) visible++;
+      }
+      if (empty) empty.hidden = visible > 0;
+    });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "tools/_tool_base.html" %}
+
+{% block tool %}
+  <form id="shorten-form" class="form-row">
+    <input type="url" name="url" placeholder="https://example.com/very/long/url/that/needs/shortening" required>
+    <input type="text" name="custom_alias" placeholder="custom-alias (optional)">
+    <button type="submit">Shorten</button>
+  </form>
+  <p id="shorten-error" class="form-error" hidden></p>
+  <div id="shorten-result" hidden>
+    <p class="muted">Your short URL:</p>
+    <p><a id="short-url" href="#" target="_blank" rel="noopener"></a></p>
+    <p class="muted" id="short-code">Code: <span></span></p>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const form = document.getElementById('shorten-form');
+  const err  = document.getElementById('shorten-error');
+  const result = document.getElementById('shorten-result');
+  const shortUrl = document.getElementById('short-url');
+  const shortCode = document.getElementById('short-code').querySelector('span');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    result.hidden = true;
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      const payload = { original_url: form.url.value };
+      if (form.custom_alias.value.trim()) {
+        payload.custom_alias = form.custom_alias.value.trim();
+      }
+      const res = await fetch('/api/shorten', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Request failed');
+      shortUrl.href = data.short_url;
+      shortUrl.textContent = data.short_url;
+      shortCode.textContent = data.short_code;
+      result.hidden = false;
+    } catch (e) {
+      err.textContent = e.message;
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ tool.name }} · Tools{% endblock %}
+
+{% block content %}
+  <a href="/tools" class="back">← All tools</a>
+  <header class="tool-header">
+    <h1>{{ tool.name }}</h1>
+    <p class="lede">{{ tool.description }}</p>
+  </header>
+
+  <section class="tool-body">
+    {% block tool %}{% endblock %}
+  </section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "tools/_tool_base.html" %}
+
+{% block tool %}
+  <form id="transcript-form" class="form-row">
+    <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=…" required>
+    <button type="submit">Get transcript</button>
+  </form>
+  <p id="transcript-error" class="form-error" hidden></p>
+  <pre id="transcript-output" class="muted" hidden></pre>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const form = document.getElementById('transcript-form');
+  const err  = document.getElementById('transcript-error');
+  const out  = document.getElementById('transcript-output');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    out.hidden = true;
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    try {
+      const res = await fetch('/tools/youtube-transcript/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: form.url.value }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Request failed');
+      out.textContent = data.segments
+        .map(s => `[${Math.floor(s.start / 60)}:${String(Math.floor(s.start % 60)).padStart(2, '0')}] ${s.text}`)
+        .join('\n');
+      out.hidden = false;
+    } catch (e) {
+      err.textContent = e.message;
+      err.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+{% endblock %}
