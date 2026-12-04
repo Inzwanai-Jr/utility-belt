@@ -26,7 +26,7 @@ A modern, production-ready URL shortener built with FastAPI, SQLAlchemy 2.0, and
 
 ```bash
 # Clone the repository
-cd url_shortener
+cd utility-belt
 
 # Install dependencies using uv (recommended)
 uv pip install -e ".[dev]"
@@ -148,7 +148,7 @@ Environment variables (see `.env.example`):
 | `DEBUG` | false | Enable debug mode |
 | `HOST` | 0.0.0.0 | Server host |
 | `PORT` | 8000 | Server port |
-| `DATABASE_URL` | sqlite+aiosqlite:///./url_shortener.db | Database connection URL |
+| `DATABASE_URL` | sqlite+aiosqlite:///./utility_belt.db | Database connection URL |
 | `SHORT_CODE_LENGTH` | 8 | Length of generated short codes |
 | `SHORT_CODE_ALPHABET` | alphanumeric | Characters for short codes |
 | `BASE_URL` | http://localhost:8000 | Base URL for generated links |
@@ -159,7 +159,7 @@ Environment variables (see `.env.example`):
 For production, use PostgreSQL:
 
 ```bash
-DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/url_shortener
+DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/utility_belt
 ```
 
 Install PostgreSQL dependencies:
@@ -214,10 +214,10 @@ alembic downgrade -1
 
 ```bash
 # Build image
-docker build -t url-shortener .
+docker build -t utility-belt .
 
 # Run container
-docker run -p 8000:8000 --env-file .env url-shortener
+docker run -p 8000:8000 --env-file .env utility-belt
 ```
 
 ### Docker Compose
@@ -236,7 +236,7 @@ docker-compose down
 ## Project Structure
 
 ```
-url_shortener/
+utility-belt/
 ├── app/
 │   ├── __init__.py
 │   ├── main.py              # FastAPI app factory

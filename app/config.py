@@ -23,7 +23,7 @@ class Settings(BaseSettings):
 
     # Database
     database_url: str = Field(
-        default="sqlite+aiosqlite:///./url_shortener.db",
+        default="sqlite+aiosqlite:///./utility_belt.db",
         description="Database connection URL",
     )
 

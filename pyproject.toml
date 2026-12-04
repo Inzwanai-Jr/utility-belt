@@ -1,5 +1,5 @@
 [project]
-name = "url_shortener"
+name = "utility-belt"
 version = "0.1.0"
 description = "A modern URL shortener built with FastAPI"
 readme = "README.md"
